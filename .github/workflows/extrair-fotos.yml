@@ -1,0 +1,33 @@
+name: Extrair fotos do cardapio
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'images/**'
+      - 'kiamo-fotos-cardapio.zip'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositorio
+        uses: actions/checkout@v4
+      - name: Extrair imagens
+        run: |
+          mkdir -p images
+          unzip -o kiamo-fotos-cardapio.zip -d images
+          find images -type f | head -20
+      - name: Salvar imagens no GitHub
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add images
+          if ! git diff --cached --quiet; then
+            git commit -m "Extrai fotos do cardapio para o site"
+            git push
+          fi
