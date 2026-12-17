@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909"><title>KIAMO SUSHI | Cardápio</title>
+<style>
+:root{--red:#d71920;--dark:#090909;--panel:#171717;--muted:#aaa;--line:#333}
+*{box-sizing:border-box}body{margin:0;background:var(--dark);color:#fff;font-family:Arial,Helvetica,sans-serif}
+header{padding:42px 18px 34px;text-align:center;background:radial-gradient(circle at 50% 0,#651014 0,#180809 45%,#090909 78%);border-bottom:1px solid #4c1719}
+.logo{font-size:clamp(2.4rem,9vw,4.5rem);font-weight:900;letter-spacing:.12em;color:#fff}.logo span{color:var(--red)}.japan{color:#e5b5b5;letter-spacing:.3em;font-size:.78rem;margin-top:10px}.intro{color:#ddd;margin:18px auto 0;max-width:560px;line-height:1.5}
+.top{position:sticky;top:0;z-index:5;background:#101010ed;backdrop-filter:blur(8px);padding:10px;display:flex;gap:8px;border-bottom:1px solid var(--line)}
+input,textarea,select{width:100%;padding:12px;border:1px solid #444;border-radius:9px;background:#101010;color:#fff;font:inherit}.top button,.add,.send{border:0;border-radius:9px;background:var(--red);color:#fff;font-weight:800;padding:12px 16px;cursor:pointer}
+main{max-width:1100px;margin:auto;padding:16px}.notice{background:#211012;border:1px solid #642126;color:#f4dede;padding:13px;border-radius:10px;line-height:1.45;margin:8px 0 16px}
+nav{display:flex;gap:8px;overflow:auto;padding:4px 0 14px}nav button{white-space:nowrap;background:#1b1b1b;color:#fff;border:1px solid #444;border-radius:30px;padding:9px 14px}
+section.menu-section{margin:20px 0 28px;scroll-margin-top:80px}h2{font-size:1.3rem;border-left:4px solid var(--red);padding-left:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}.item{background:linear-gradient(145deg,#1c1c1c,#111);border:1px solid #333;border-radius:12px;padding:14px;display:flex;flex-direction:column;min-height:160px}
+.item h3{margin:0 0 8px;font-size:1rem}.desc{font-size:.83rem;color:#bbb;line-height:1.4;flex:1}.price{color:#ff656b;font-weight:900;margin:12px 0}.add{width:100%;padding:10px}
+.cartbox{background:var(--panel);border:1px solid #333;border-radius:14px;padding:16px;margin:24px 0}.cartrow{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #333;padding:12px 0}.cartrow small{display:block;color:#aaa;margin-top:4px}.qty{display:flex;align-items:center;gap:8px}.qty button{background:#333;color:white;border:0;border-radius:6px;padding:6px 10px}.sum{display:flex;justify-content:space-between;margin-top:14px;font-size:1.1rem}.muted{color:#aaa;font-size:.85rem;line-height:1.5}
+form{display:grid;gap:10px;margin-top:16px}label{font-size:.85rem;color:#ddd}.send{padding:15px;font-size:1rem}.empty{color:#aaa;padding:12px 0}.foot{text-align:center;color:#888;padding:24px 10px;border-top:1px solid #333;font-size:.8rem}
+@media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.item{padding:11px;min-height:175px}.item h3{font-size:.9rem}.price{font-size:.95rem}.top{padding:8px}.top button{padding:10px}}
+</style>
+</head>
+<body>
+<header><div class="logo">KIAMO <span>SUSHI</span></div><div class="japan">和食 · SUSHI DELIVERY</div><p class="intro">Seu momento japonês começa aqui. Escolha seus favoritos, monte seu pedido e envie pelo WhatsApp.</p></header>
+<div class="top"><input id="search" placeholder="Buscar no cardápio..." aria-label="Buscar no cardápio"><button onclick="document.getElementById('pedido').scrollIntoView({behavior:'smooth'})">🛒 <b id="count">0</b></button></div>
+<main>
+<div class="notice">🛵 <b>Entrega:</b> informe seu endereço no fechamento. A taxa de entrega será definida e confirmada pelo estabelecimento no WhatsApp. O subtotal abaixo considera somente os produtos.</div>
+<nav id="cats"></nav><div id="menu"></div>
+<div class="cartbox" id="pedido"><h2>Seu carrinho</h2><div id="cart" class="empty">Seu carrinho está vazio.</div><div class="sum"><span>Subtotal dos produtos</span><b id="subtotal">R$ 0,00</b></div><p class="muted">Taxa de entrega a confirmar pelo estabelecimento.</p>
+<h2>Finalizar pedido</h2><form id="checkout">
+<label>Nome completo<input id="nome" required placeholder="Seu nome"></label>
+<label>Telefone para contato<input id="fone" required placeholder="(41) 99999-9999"></label>
+<label>Endereço de entrega<textarea id="endereco" required rows="3" placeholder="Rua, número, bairro, complemento e cidade"></textarea></label>
+<label>Forma de pagamento<select id="pagamento" required><option value="">Selecione</option><option>Pix</option><option>Cartão</option><option>Dinheiro</option></select></label>
+<label>Troco (se necessário)<input id="troco" placeholder="Ex.: troco para R$ 100"></label>
+<label>Observações<textarea id="obs" rows="2" placeholder="Alguma observação?"></textarea></label>
+<button class="send" type="submit">Enviar pedido pelo WhatsApp</button></form>
+<p class="muted">O WhatsApp abrirá com seu pedido e endereço. O estabelecimento confirmará a taxa de entrega e o valor final.</div>
+</main><footer class="foot">KIAMO SUSHI · Cardápio sujeito à disponibilidade.</footer>
+<script>
+const phone='554187818686';
+const groups=[
+{name:'Sushis especiais',items:[
+['Joe Camarão','R$ 10,00','2 unidades'],['Joe Filadélfia','R$ 8,00','2 unidades'],['Joe Tradicional','R$ 9,00','2 unidades'],['Joe Goiabada','R$ 15,90','4 unidades'],['Joe Goiabada','R$ 22,00','6 unidades']]},
+{name:'Uramaki e rolls',items:[
+['Uramaki Filadélfia','R$ 13,90','4 un'],['Uramaki Filadélfia','R$ 20,00','6 un'],['Uramaki Filadélfia','R$ 31,90','10 un'],
+['Romeu & Julieta','R$ 10,90','4 un'],['Romeu & Julieta','R$ 15,90','6 un'],['Romeu & Julieta','R$ 24,90','10 un'],
+['Uramaki Kani Filadélfia','R$ 10,90','4 un'],['Uramaki Kani Filadélfia','R$ 15,90','6 un'],['Uramaki Kani Filadélfia','R$ 25,00','10 un'],
+['Uramaki Califórnia','R$ 10,90','4 un'],['Uramaki Califórnia','R$ 15,90','6 un'],['Uramaki Califórnia','R$ 25,00','10 un'],
+['Uramaki Skin','R$ 10,50','4 un'],['Uramaki Skin','R$ 15,50','6 un'],['Uramaki Skin','R$ 25,00','10 un'],
+['Uramaki Filadélfia com cream cheese','R$ 16,50','4 un'],['Uramaki Filadélfia com cream cheese','R$ 23,50','6 un'],['Uramaki Filadélfia com cream cheese','R$ 36,90','10 un'],
+['Sushi roll com manga e pepino','R$ 11,50','4 un'],['Sushi roll com manga e pepino','R$ 17,90','6 un'],['Sushi roll com manga e pepino','R$ 28,90','10 un'],
+['Hossomak salmão com cream cheese','R$ 14,90','4 un'],['Hossomak salmão com cream cheese','R$ 20,90','6 un'],['Hossomak salmão com cream cheese','R$ 31,00','10 un'],
+['Hossomak shake salmão','R$ 11,50','4 un'],['Hossomak shake salmão','R$ 16,90','6 un'],['Hossomak shake salmão','R$ 25,90','10 un'],
+['Hossomak pepino','R$ 8,90','4 un'],['Hossomak pepino','R$ 12,50','6 un'],['Hossomak pepino','R$ 18,90','10 un'],
+['Hossomak Kany','R$ 9,50','4 un'],['Hossomak Kany','R$ 14,50','6 un'],['Hossomak Kany','R$ 20,00','10 un']]},
+{name:'Hot e fritos',items:[
+['Hot Filadélfia','R$ 20,00','6 un'],['Hot Filadélfia','R$ 32,00','10 un'],
+['Hot Sensação chocolate e morango','R$ 23,90','6 un'],['Hot Sensação chocolate e morango','R$ 32,90','8 un'],
+['Hot Goiabada frito','R$ 22,00','6 un'],['Hot Goiabada frito','R$ 29,90','8 un'],['2 mini temakis fritos','R$ 29,50','2 unidades']]},
+{name:'Sashimis e ceviches',items:[
+['Sashimi de salmão','R$ 5,00','1 fatia'],['Sashimi de salmão','R$ 25,00','5 fatias'],
+['Sashimi salmão enrolado com cream cheese','R$ 5,50','1 unidade'],['Sashimi salmão maçaricado','R$ 5,50','1 unidade'],
+['Sashimi kani','R$ 4,50','1 unidade'],['Sashimi tilápia','R$ 4,50','1 unidade'],
+['Ceviche de tilápia 200g','R$ 41,90','Tilápia, tomate, cebola roxa, cebolinha e limão'],
+['Ceviche de salmão 200g','R$ 46,90','Salmão, tomate, cebola roxa, cebolinha e limão']]},
+{name:'Temakis e pokes',items:[
+['Mini temaki salmão Filadélfia','R$ 9,99','1 unidade'],
+['Temaki salmão Filadélfia no copo 400ml','R$ 48,00','400 ml'],['Temaki salmão Filadélfia no copo 300ml','R$ 42,00','300 ml'],
+['Temaki médio Filadélfia','R$ 42,99','1 unidade'],['Temaki Skin','R$ 29,99','1 unidade'],
+['Mini temaki Filadélfia','R$ 55,90','6 unidades'],['Temaki Joe médio','R$ 41,90','1 unidade'],
+['Temaki salmão médio','R$ 43,50','1 unidade'],['Temaki Romeu & Julieta médio','R$ 27,90','1 unidade'],
+['Temaki Kani médio','R$ 29,90','1 unidade'],['Temaki camarão empanado médio','R$ 45,90','1 unidade'],
+['Temaki Hot Filadélfia médio','R$ 44,50','1 unidade'],
+['Poke copo 300ml salmão, kani e pepino','R$ 43,90','Arroz com cream cheese'],
+['Poke copo 300ml salmão e cebola roxa','R$ 45,50','Kani, arroz com cream cheese e cebolinha']]},
+{name:'Combos',items:[
+['Combo 01 — 30 peças','R$ 69,50','10 uramaki Filadélfia, 10 sushi Kany e 10 Romeu & Julieta'],
+['Combo 02 — 30 peças','R$ 99,90','10 Filadélfia especial com cebolinha e 20 uramaki Filadélfia'],
+['Combo 03 — combinado salmão','R$ 92,50','10 Filadélfia, 10 shake salmão, 6 niguiris salmão e 2 mini temakis'],
+['Combo 04 — combinado misto','R$ 63,50','8 uramaki Filadélfia, 8 shake salmão, 4 Romeu & Julieta e 4 Califórnia'],
+['Combo 05 — combinado misto','R$ 75,50','8 niguiri salmão, 6 Romeu & Julieta, 10 Filadélfia e 2 sushi doce'],
+['Combo 06 — combinado Filadélfia','R$ 104,90','20 sushi Filadélfia e 1 temaki Filadélfia'],
+['Combo 07 — 30 peças','R$ 79,90','10 uramaki Filadélfia, 10 sushi Kani e 10 Romeu & Julieta'],
+['Combo 08 — 26 peças','R$ 67,90','10 urumaki Filadélfia, 4 Califórnia, 8 rossomaki salmão e 4 Romeu & Julieta'],
+['Combo 09 — 15 peças','R$ 49,50','10 urumaki Filadélfia e 5 sushi doce'],
+['Combo 10 — 20 peças','R$ 61,50','10 urumaki Filadélfia e 10 hot Filadélfia'],
+['Combo 11 — 66 peças','R$ 199,90','20 uramaki Filadélfia, 10 Romeu & Julieta, 20 shake salmão, 8 niguiri salmão e 8 sushi Joe'],
+['Combo 12 — 76 peças','R$ 195,90','Romeu & Julieta, Califórnia, rossomaki pepino e salmão, uramaki kani, Filadélfia, skin e 6 niguiris salmão'],
+['Combo 13 — 30 peças','R$ 109,90','10 urumaki salmão, 10 urumaki salmão com cream cheese e 10 Filadélfia especial com cebolinha'],
+['Combo 14 — 24 peças','R$ 64,00','4 niguiri salmão, 4 Califórnia, 6 urumaki Filadélfia, 6 rossomaki salmão e 4 Romeu & Julieta'],
+['Combo 15 — combinado (quantidade a confirmar)','R$ 72,00','10 Romeu & Julieta, 10 urumaki Filadélfia e 5 niguiris salmão'],
+['Combo 16 — combinado (quantidade a confirmar)','R$ 87,90','5 niguiri salmão, 10 urumaki Filadélfia e 10 sushi Filadélfia Joe'],
+['Combo 17 — 20 peças','R$ 68,50','10 urumaki Filadélfia e 10 urumaki Filadélfia especial'],
+['Combo 18 — 20 peças','R$ 55,90','4 rossomaki pepino, 4 niguiris salmão, 4 Romeu & Julieta, 4 urumaki Filadélfia e 4 rossomaki salmão'],
+['Combo 19 — 12 peças','R$ 36,00','6 urumaki Filadélfia e 6 Romeu & Julieta'],
+['Combo 20 — 25 peças','R$ 69,90','Uramaki Filadélfia, Joe, kani, niguiris, rossomaki salmão, Romeu & Julieta e sushi doce'],
+['Combo 21 — 16 peças','R$ 69,90','10 sushi Filadélfia, 4 mini temaki Filadélfia e 2 sushi Joe Filadélfia'],
+['Combo 22 — 20 peças','R$ 55,90','10 hot Filadélfia e 10 Romeu & Julieta'],
+['Combo 23 — 45 peças','R$ 125,00','10 rossomak shake salmão, 10 uramaki Filadélfia, 10 Romeu & Julieta e 15 hot Filadélfia frito'],
+['Combo 24 — 30 peças','R$ 79,50','10 uramaki Filadélfia, 10 Romeu & Julieta e 10 Califórnia'],
+['Molho tare 5ml','R$ 6,00','Adicional']] }
+];
+const cart=new Map();const money=s=>Number(s.replace('R$','').replace('.','').replace(',','.').trim());
+function render(){const q=document.getElementById('search').value.toLowerCase();const cats=document.getElementById('cats');const menu=document.getElementById('menu');cats.innerHTML='';menu.innerHTML='';
+groups.forEach((g,gi)=>{let items=g.items.map((x,i)=>({...x,id:gi+'-'+i})).filter(x=>(x[0]+' '+x[2]).toLowerCase().includes(q));if(!items.length)return;
+const b=document.createElement('button');b.textContent=g.name;b.onclick=()=>document.getElementById('sec'+gi).scrollIntoView({behavior:'smooth'});cats.appendChild(b);
+const sec=document.createElement('section');sec.className='menu-section';sec.id='sec'+gi;sec.innerHTML='<h2>'+g.name+'</h2><div class="grid"></div>';const grid=sec.querySelector('.grid');
+items.forEach(x=>{const el=document.createElement('article');el.className='item';el.innerHTML='<h3>'+x[0]+'</h3><div class="desc">'+x[2]+'</div><div class="price">'+x[1]+'</div><button class="add">Adicionar</button>';el.querySelector('button').onclick=()=>{const old=cart.get(x.id);cart.set(x.id,{name:x[0],price:money(x[1]),label:x[1],desc:x[2],qty:(old?.qty||0)+1});drawCart()};grid.appendChild(el)});menu.appendChild(sec)});
+}
+function drawCart(){const el=document.getElementById('cart');el.innerHTML='';let total=0,count=0;if(!cart.size)el.innerHTML='<div class="empty">Seu carrinho está vazio.</div>';
+cart.forEach((x,id)=>{total+=x.price*x.qty;count+=x.qty;const row=document.createElement('div');row.className='cartrow';row.innerHTML='<div><b>'+x.name+'</b><small>'+x.desc+' · '+x.label+'</small><small>'+brl(x.price*x.qty)+'</small></div><div class="qty"><button aria-label="Diminuir">−</button><b>'+x.qty+'</b><button aria-label="Aumentar">+</button></div>';const bs=row.querySelectorAll('button');bs[0].onclick=()=>{x.qty--;if(x.qty<=0)cart.delete(id);drawCart()};bs[1].onclick=()=>{x.qty++;drawCart()};el.appendChild(row)});
+document.getElementById('subtotal').textContent=brl(total);document.getElementById('count').textContent=count;}
+function brl(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
+document.getElementById('search').addEventListener('input',render);
+document.getElementById('checkout').addEventListener('submit',e=>{e.preventDefault();if(!cart.size){alert('Adicione pelo menos um produto ao carrinho.');return}
+let total=0;let lines=[];cart.forEach(x=>{total+=x.price*x.qty;lines.push(x.qty+'x '+x.name+' ('+x.desc+') — '+brl(x.price*x.qty))});
+const msg=['🍣 *PEDIDO KIAMO SUSHI*','',...lines,'','*Subtotal dos produtos: '+brl(total)+'*','*Taxa de entrega: a confirmar pelo estabelecimento*','','*Cliente:* '+document.getElementById('nome').value,'*Telefone:* '+document.getElementById('fone').value,'*Endereço:* '+document.getElementById('endereco').value,'*Pagamento:* '+document.getElementById('pagamento').value,'*Troco:* '+(document.getElementById('troco').value||'Não informado'),'*Observações:* '+(document.getElementById('obs').value||'Nenhuma'),'','Por favor, confirme a taxa de entrega e o total final.'].join('\n');
+window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(msg),'_blank')});
+render();drawCart();
+</script></body></html>
