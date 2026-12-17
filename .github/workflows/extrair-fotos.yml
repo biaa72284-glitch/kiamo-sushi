@@ -17,6 +17,8 @@ jobs:
     steps:
       - name: Baixar repositorio
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Extrair imagens
         run: |
           mkdir -p images
@@ -29,5 +31,6 @@ jobs:
           git add images
           if ! git diff --cached --quiet; then
             git commit -m "Extrai fotos do cardapio para o site"
-            git push
+            git pull --rebase origin main
+            git push origin HEAD:main
           fi
