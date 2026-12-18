@@ -1,0 +1,47 @@
+name: Corrigir fotos dos Joes
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/corrigir-fotos-joe.yml'
+      - 'images/images/pagina-02.jpg'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  crop:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Recortar as fotos originais da pagina 2
+        run: |
+          python - <<'PY'
+          from PIL import Image
+          img = Image.open('images/images/pagina-02.jpg').convert('RGB')
+          w, h = img.size
+          # Coordenadas proporcionais da pagina original: fotos na coluna direita.
+          boxes = {
+              'joe-camarao.jpg': (0.61, 0.30, 0.998, 0.442),
+              'joe-filadelfia.jpg': (0.623, 0.44, 0.955, 0.596),
+              'joe-tradicional.jpg': (0.635, 0.596, 0.958, 0.786),
+          }
+          for name, (l,t,r,b) in boxes.items():
+              crop = img.crop((round(l*w), round(t*h), round(r*w), round(b*h)))
+              crop.save('images/images/' + name, quality=94, optimize=True)
+              print(name, crop.size)
+          PY
+      - name: Commitar fotos corrigidas
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add images/images/joe-camarao.jpg images/images/joe-filadelfia.jpg images/images/joe-tradicional.jpg
+          if ! git diff --cached --quiet; then
+            git commit -m "Corrige fotos dos Joes conforme cardapio original"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
