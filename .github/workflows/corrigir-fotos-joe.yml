@@ -28,9 +28,9 @@ jobs:
           w, h = img.size
           # Coordenadas proporcionais da pagina original: fotos na coluna direita.
           boxes = {
-              'joe-camarao.jpg': (0.61, 0.30, 0.998, 0.442),
-              'joe-filadelfia.jpg': (0.623, 0.44, 0.955, 0.596),
-              'joe-tradicional.jpg': (0.635, 0.596, 0.958, 0.786),
+              'joe-camarao.jpg': (0.05, 0.265, 0.95, 0.445),
+              'joe-filadelfia.jpg': (0.05, 0.455, 0.95, 0.625),
+              'joe-tradicional.jpg': (0.05, 0.635, 0.95, 0.825),
           }
           for name, (l,t,r,b) in boxes.items():
               crop = img.crop((round(l*w), round(t*h), round(r*w), round(b*h)))
