@@ -18,6 +18,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Instalar biblioteca de imagens
+        run: python -m pip install --upgrade Pillow
       - name: Recortar as fotos originais da pagina 2
         run: |
           python - <<'PY'
