@@ -126,5 +126,39 @@ document.getElementById('checkout').addEventListener('submit',e=>{e.preventDefau
 let total=0;let lines=[];cart.forEach(x=>{total+=x.price*x.qty;lines.push(x.qty+'x '+x.name+' ('+x.desc+') — '+brl(x.price*x.qty))});
 const msg=['🍣 *PEDIDO KIAMO SUSHI*','',...lines,'','*Subtotal dos produtos: '+brl(total)+'*','*Taxa de entrega: a confirmar pelo estabelecimento*','','*Cliente:* '+document.getElementById('nome').value,'*Telefone:* '+document.getElementById('fone').value,'*Endereço:* '+document.getElementById('endereco').value,'*Pagamento:* '+document.getElementById('pagamento').value,'*Troco:* '+(document.getElementById('troco').value||'Não informado'),'*Observações:* '+(document.getElementById('obs').value||'Nenhuma'),'','Por favor, confirme a taxa de entrega e o total final.'].join('\n');
 window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(msg),'_blank')});
+
+// Importação inicial protegida: só aparece para o administrador autenticado.
+fetch('/api/auth/me').then(r=>r.ok?r.json():null).then(user=>{
+ if(!user?.authenticated)return;
+ const btn=document.createElement('button');
+ btn.textContent='Importar cardápio atual para o painel';
+ btn.style.cssText='display:block;margin:14px auto;padding:13px 18px;background:#d71920;color:white;border:0;border-radius:9px;font-weight:bold';
+ btn.onclick=async()=>{
+  if(!confirm('Importar todos os pratos atuais para o painel? Isso só funciona se o banco ainda estiver vazio.'))return;
+  const rows=[];
+  groups.forEach((g,gi)=>g.items.forEach((x,i)=>{
+   // A opção de sashimi de uma fatia foi retirada conforme solicitado.
+   if(g.name==='Sashimis' && x[2]==='1 unidade')return;
+   let photo=photoByName[x[0]]||'';
+   if(g.name==='Combos'){
+    const n=Number(x[0].match(/Combo (\\d+)/)?.[1]||0);
+    if(n===11)photo='https://i.postimg.cc/K88LDWc9/Screenshot-2026-12-18-11-04-51-553-com-mi-globalbrowser.jpg';
+    else if(n===12)photo='https://i.postimg.cc/13Kr5P8Y/Screenshot-2026-12-18-10-57-30-072-com-mi-globalbrowser.jpg';
+    else if(n)photo='combo-'+String(n).padStart(2,'0')+'.jpg';
+   }
+   if(photo && !photo.startsWith('http'))photo=new URL('images/images/'+photo,location.origin).href;
+   rows.push({categoria:g.name,nome:x[0],preco:money(x[1]),descricao:x[2],imagem_url:photo,ativo:true,ordem:gi*1000+i});
+  }));
+  btn.disabled=true;btn.textContent='Importando '+rows.length+' pratos...';
+  try{
+   const res=await fetch('/api/products/import',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({products:rows})});
+   const data=await res.json();
+   if(!res.ok)throw new Error(data.error||'Falha na importação.');
+   btn.textContent='Importação concluída: '+data.imported+' pratos';
+   alert('Cardápio importado com sucesso! '+data.imported+' pratos foram enviados ao painel. Volte à aba do painel e atualize a página.');
+  }catch(e){btn.disabled=false;btn.textContent='Importar cardápio atual para o painel';alert(e.message)}
+ };
+ document.querySelector('main').insertBefore(btn,document.getElementById('cats'));
+}).catch(()=>{});
 render();drawCart();
 </script></body></html>
