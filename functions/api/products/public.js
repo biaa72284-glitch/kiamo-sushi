@@ -7,6 +7,6 @@ export async function onRequestGet({ env }) {
     ).all();
     return json({ products: results });
   } catch (error) {
-    return json({ error: "Não foi possível carregar o cardápio." }, { status: 500 });
+    return json({ error: "Não foi possível carregar o cardápio." }, 500);
   }
 }
