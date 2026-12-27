@@ -12,5 +12,5 @@ export async function onRequestPost({request,env}) {
     await env.DB.prepare("INSERT INTO administradores (usuario,senha_hash,ativo) VALUES (?, ?, 1)").bind("Rafaelgermano",hash).run();
   } catch { return json({error:"Não foi possível criar a conta. Talvez ela já exista."},409); }
   const session=await makeSession("Rafaelgermano",env.SESSION_SECRET);
-  return json({ok:true,user:"Rafaelgermano"},{headers:{"Set-Cookie":`kiamo_session=${session}; ${cookieOptions}`}});
+  return json({ok:true,user:"Rafaelgermano"},200,{"Set-Cookie":`kiamo_session=${session}; ${cookieOptions}`});
 }
