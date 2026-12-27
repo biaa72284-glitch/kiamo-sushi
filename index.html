@@ -59,12 +59,11 @@ const groups=[
 ['Hot Sensação chocolate e morango','R$ 23,90','6 un'],['Hot Sensação chocolate e morango','R$ 32,90','8 un'],
 ['Hot Goiabada frito','R$ 22,00','6 un'],['Hot Goiabada frito','R$ 29,90','8 un'],['2 mini temakis fritos','R$ 29,50','2 unidades']]},
 {name:'Niguiris',items:[['Niguiri salmão','R$ 7,00','2 unidades'],['Niguiri salmão','R$ 14,00','4 unidades'],['Niguiri salmão com molho de maracujá','R$ 7,90','2 unidades'],['Niguiri skin','R$ 6,50','2 unidades']]},
-{name:'Sashimis e ceviches',items:[
+{name:'Sashimis',items:[
 ['Sashimi de salmão','R$ 5,00','1 fatia'],['Sashimi de salmão','R$ 25,00','5 fatias'],
 ['Sashimi salmão enrolado com cream cheese','R$ 5,50','1 unidade'],['Sashimi salmão maçaricado','R$ 5,50','1 unidade'],
 ['Sashimi kani','R$ 4,50','1 unidade'],['Sashimi tilápia','R$ 4,50','1 unidade'],
-['Ceviche de tilápia 200g','R$ 41,90','Tilápia, tomate, cebola roxa, cebolinha e limão'],
-['Ceviche de salmão 200g','R$ 46,90','Salmão, tomate, cebola roxa, cebolinha e limão']]},
+]},
 {name:'Temakis e pokes',items:[
 ['Mini temaki salmão Filadélfia','R$ 9,99','1 unidade'],
 ['Temaki salmão Filadélfia no copo 400ml','R$ 48,00','400 ml'],['Temaki salmão Filadélfia no copo 300ml','R$ 42,00','300 ml'],
@@ -108,7 +107,7 @@ const photoByName={
 'Hossomak salmão com cream cheese':'pagina-11.jpg','Hossomak shake salmão':'pagina-12.jpg','Hossomak pepino':'pagina-13.jpg','Hossomak Kany':'pagina-14.jpg',
 'Hot Filadélfia':'pagina-15.jpg','Hot Sensação chocolate e morango':'pagina-16.jpg','Hot Goiabada frito':'pagina-17.jpg','2 mini temakis fritos':'pagina-18.jpg',
 'Niguiri salmão':'https://i.postimg.cc/DwJBb4tf/file-00000000c208820eac43e669ce41c11d.png','Niguiri salmão com molho de maracujá':'https://i.postimg.cc/qv0BV0Xk/Screenshot-2026-12-18-09-39-40-538-com-mi-globalbrowser.jpg','Niguiri skin':'https://i.postimg.cc/QNnrM9BR/Screenshot-2026-12-18-11-55-23-094-com-mi-globalbrowser.jpg',
-'Sashimi de salmão':'pagina-20.jpg','Sashimi salmão enrolado com cream cheese':'https://i.postimg.cc/RZMv2r2X/Screenshot-2026-12-18-12-38-55-362-com-mi-globalbrowser.jpg','Sashimi salmão maçaricado':'pagina-22.jpg','Sashimi kani':'pagina-23.jpg','Sashimi tilápia':'pagina-24.jpg','Ceviche de tilápia 200g':'pagina-25.jpg','Ceviche de salmão 200g':'pagina-26.jpg',
+'Sashimi de salmão':'pagina-20.jpg','Sashimi salmão enrolado com cream cheese':'https://i.postimg.cc/RZMv2r2X/Screenshot-2026-12-18-12-38-55-362-com-mi-globalbrowser.jpg','Sashimi salmão maçaricado':'pagina-22.jpg','Sashimi kani':'pagina-23.jpg','Sashimi tilápia':'pagina-24.jpg',
 'Mini temaki salmão Filadélfia':'pagina-27.jpg','Temaki salmão Filadélfia no copo 400ml':'pagina-28.jpg','Temaki salmão Filadélfia no copo 300ml':'pagina-28.jpg','Temaki médio Filadélfia':'pagina-29.jpg','Temaki Skin':'pagina-30.jpg','Mini temaki Filadélfia':'pagina-31.jpg','Temaki Joe médio':'pagina-32.jpg','Temaki salmão médio':'pagina-33.jpg','Temaki Romeu & Julieta médio':'https://i.postimg.cc/NFbzHTMS/Screenshot-2026-12-18-10-17-46-045-com-mi-globalbrowser.jpg','Temaki Kani médio':'pagina-35.jpg','Temaki camarão empanado médio':'https://i.postimg.cc/vZkJQWCD/Screenshot-2026-12-18-10-22-19-868-com-mi-globalbrowser.jpg','Temaki Hot Filadélfia médio':'pagina-37.jpg','Poke copo 300ml salmão, kani e pepino':'pagina-38.jpg','Poke copo 300ml salmão e cebola roxa':'pagina-39.jpg','Molho tare 5ml':'https://i.postimg.cc/pXM5TwYB/Screenshot-2026-12-18-09-48-03-008-com-mi-globalbrowser.jpg'
 };
 const cart=new Map();const money=s=>Number(s.replace('R$','').replace('.','').replace(',','.').trim());
