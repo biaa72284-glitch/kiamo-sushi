@@ -1,5 +1,5 @@
 const enc = new TextEncoder();
-const ITERATIONS = 210000;
+const ITERATIONS = 100000;
 const b64 = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 const unb64 = (s) => Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")), c => c.charCodeAt(0));
 export async function hashPassword(password) {
