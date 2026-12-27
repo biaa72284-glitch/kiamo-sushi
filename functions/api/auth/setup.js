@@ -20,6 +20,8 @@ export async function onRequestPost({request,env}) {
     return json({ok:true,user:"Rafaelgermano"},200,{"Set-Cookie":`kiamo_session=${session}; ${cookieOptions}`});
   } catch (err) {
     console.error("KIAMO admin setup failed at",stage,err);
-    return json({error:"Falha técnica durante a criação da conta. Etapa: "+stage+". Informe esta etapa para identificarmos a correção."},500);
+    const detail = err && err.name ? String(err.name) : "UnknownError";
+    const message = err && err.message ? String(err.message).slice(0,240) : "Sem detalhes adicionais";
+    return json({error:"Falha técnica na etapa "+stage+". Tipo: "+detail+". Detalhe: "+message},500);
   }
 }
